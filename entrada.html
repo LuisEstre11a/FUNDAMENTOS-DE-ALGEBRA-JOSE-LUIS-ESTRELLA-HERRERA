@@ -1,30 +1,122 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="titulo-pagina">Cargando... - Blog Matemático</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 10px;
-            color: #222;
-            background-color: #8f76a4;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 25px;
+            color: #e5e7eb;
+            background: linear-gradient(135deg, #050914, #101c30, #080d18);
+            min-height: 100vh;
         }
+
         header {
-            border-bottom: 2px solid #1a5276;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+            border-bottom: 2px solid #294766;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
         }
+
         .volver {
-            color: #2980b9;
+            display: inline-block;
+            color: #8bbce8;
             text-decoration: none;
             font-weight: bold;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+
+        .volver:hover {
+            color: #ffffff;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        #fecha-entrada {
+            color: #91a4ba;
+        }
+
+        main {
+            background: rgba(18, 31, 49, 0.85);
+            border: 1px solid #263d59;
+            border-radius: 14px;
+            padding: 30px;
+            line-height: 1.8;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        main h2,
+        main h3 {
+            color: #9bc9f2;
+            margin-top: 25px;
+        }
+
+        main p,
+        main li {
+            color: #d1d9e3;
+        }
+
+        main strong {
+            color: #ffffff;
+        }
+
+        main a {
+            color: #8bbce8;
+        }
+
+        main code {
+            background: #0a1423;
+            color: #a9d4ff;
+            padding: 3px 6px;
+            border-radius: 5px;
+        }
+
+        main pre {
+            background: #080f1c;
+            color: #dce8f5;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #29415e;
+        }
+
+        main img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 15px auto;
+                padding: 15px;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <header>
@@ -38,6 +130,7 @@
     </main>
 
     <script src="posts.js"></script>
+
     <script>
         const params = new URLSearchParams(window.location.search);
         const postId = params.get('id');
@@ -45,18 +138,33 @@
         const contenedor = document.getElementById('contenido-entrada');
 
         if (postInfo) {
-            document.getElementById('titulo-pagina').textContent = postInfo.titulo + " - Blog Matemático";
-            document.getElementById('titulo-entrada').textContent = postInfo.titulo;
-            document.getElementById('fecha-entrada').textContent = "Publicado el: " + postInfo.fecha;
+            document.getElementById('titulo-pagina').textContent =
+                postInfo.titulo + " - Blog Matemático";
+
+            document.getElementById('titulo-entrada').textContent =
+                postInfo.titulo;
+
+            document.getElementById('fecha-entrada').textContent =
+                "Publicado el: " + postInfo.fecha;
 
             const script = document.createElement('script');
             script.src = postInfo.archivo;
-            script.onload = () => { contenedor.innerHTML = contenidoEntrada; };
-            script.onerror = () => { contenedor.innerHTML = "<p>Error al cargar el contenido de la entrada.</p>"; };
+
+            script.onload = () => {
+                contenedor.innerHTML = contenidoEntrada;
+            };
+
+            script.onerror = () => {
+                contenedor.innerHTML =
+                    "<p>Error al cargar el contenido de la entrada.</p>";
+            };
+
             document.body.appendChild(script);
+
         } else {
             contenedor.innerHTML = "<p>Entrada no encontrada.</p>";
         }
     </script>
+
 </body>
 </html>

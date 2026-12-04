@@ -1,207 +1,459 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Matemático Interactivo</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 10px;
-            color: #070707;
-            background-color: #441270;
-        }
 
-        h1 {
-            color: #1e6eca;
-            cursor: pointer;
-            border-bottom: 2px solid #1a5276;
-            padding-bottom: 5px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .subtitulo {
-            font-size: 18px;
-            color: #2f70d1;
-            margin-top: 25px;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 5px;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080b12;
+    color: #e6e8ed;
+}
 
-        p {
-            font-size: 16px;
-            background-color: #ab97c4;
-            padding: 10px;
-            border-radius: 4px;
-        }
+/* ENCABEZADO */
 
-        /* Lista de entradas cargadas dinámicamente */
-        #lista-entradas {
-            list-style-type: none;
-            padding: 0;
-        }
+header {
+    min-height: 95px;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #05070c;
+    border-bottom: 1px solid #263143;
+    position: relative;
+    z-index: 2;
+}
 
-        #lista-entradas li {
-            background-color: #cdcadb;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            padding: 15px;
-            margin-bottom: 12px;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
+.logo {
+    width: 125px;
+    max-height: 65px;
+    object-fit: contain;
+}
 
-        #lista-entradas li:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
+.header-text {
+    color: #aab4c4;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
 
-        #lista-entradas a {
-            color: #1a5276;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: bold;
-        }
+/* PORTADA */
 
-        #lista-entradas a:hover {
-            color: #2980b9;
-            text-decoration: underline;
-        }
+.hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    background:
+        linear-gradient(90deg, rgba(4,8,18,.88), rgba(4,8,18,.30)),
+        url("img/Do you think about me.jpeg");
+    background-size: cover;
+    background-position: center;
+}
 
-        .fecha-post {
-            display: inline-block;
-            font-size: 12px;
-            color: #7f8c8d;
-            margin-left: 8px;
-        }
+.hero-content {
+    max-width: 600px;
+}
 
-        .resumen-post {
-            margin: 8px 0 0 0;
-            background-color: transparent;
-            padding: 0;
-            font-size: 14px;
-            color: #555;
-        }
+.etiqueta {
+    color: #a1b8d9;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
 
-        /* Clases auxiliares para elementos interactivos */
-        ul.interactivo {
-            background-color: #fafafa;
-            padding: 15px 30px;
-            border: 1px solid #ddd;
-        }
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1;
+    margin: 20px 0;
+    color: white;
+    letter-spacing: -3px;
+}
 
-        ul.interactivo li {
-            margin: 5px 0;
-            cursor: pointer;
-            padding: 4px;
-        }
+.hero p {
+    color: #c2c9d5;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 460px;
+}
 
-        .oculto {
-            display: none;
-        }
+/* ZONA DECORATIVA */
 
-        .resaltado {
-            background-color: #d4efdf;
-            color: #196f3d;
-        }
+.decoracion {
+    position: relative;
+    min-height: 390px;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(7,11,19,.83), rgba(7,11,19,.91)),
+        url("img/Dalmatamosca.jpeg") center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
 
-        .cambio-color {
-            color: #c0392b;
-        }
+.decoracion h2 {
+    color: #dce5f2;
+    font-size: clamp(25px, 5vw, 48px);
+    letter-spacing: 7px;
+    font-weight: normal;
+}
 
-        /* Tarjeta de herramientas */
+/* COLLAGE DE ÁLBUMES */
+
+.collage {
+    max-width: 1100px;
+    margin: 65px auto;
+    padding: 0 25px;
+}
+
+.collage-titulo {
+    color: #a9b8cc;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.albumes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.album-fondo {
+    min-height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: #111925;
+    border: 1px solid #293548;
+}
+
+.album-fondo img {
+    width: 100%;
+    height: 100%;
+    min-height: 230px;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    opacity: .65;
+    transition: .4s;
+}
+
+.album-fondo:hover img {
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+.album-fondo span {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    color: white;
+    font-size: 18px;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 8px black;
+}
+
+/* ENTRADAS */
+
+.blog {
+    max-width: 1100px;
+    margin: 85px auto;
+    padding: 0 25px;
+}
+
+.titulo-seccion {
+    font-size: 13px;
+    color: #a9b8cc;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #293548;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.blog-intro {
+    color: #9ba9bc;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+#lista-entradas {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+#lista-entradas li {
+    background: #111925;
+    border: 1px solid #293548;
+    padding: 24px;
+    transition: .3s;
+}
+
+#lista-entradas li:hover {
+    transform: translateY(-4px);
+    border-color: #8199bd;
+    background: #172235;
+}
+
+#lista-entradas a {
+    color: #e4eaf3;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+#lista-entradas a:hover {
+    color: #91acd5;
+}
+
+.fecha-post {
+    display: block;
+    margin-top: 10px;
+    color: #8190a5;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.resumen-post {
+    color: #aab4c4;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 13px;
+}
+
+/* HERRAMIENTAS */
+
+.herramientas, .recursos {
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 0 25px;
+}
+
 .herramienta {
     display: block;
-    background-color: #fafafa;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 15px;
-    margin-bottom: 12px;
-    color: #1a5276;
+    max-width: 500px;
+    padding: 22px;
+    background: #111925;
+    border: 1px solid #293548;
+    color: #e4eaf3;
     text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: .3s;
 }
 
 .herramienta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background: #172235;
+    border-color: #8199bd;
 }
 
 .herramienta strong {
     display: block;
-    font-size: 18px;
+    font-size: 17px;
 }
 
 .herramienta span {
     display: block;
-    margin-top: 8px;
-    font-size: 14px;
-    color: #555;
+    margin-top: 10px;
+    color: #aab4c4;
+    font-size: 13px;
+    line-height: 1.6;
 }
-    </style>
-</head>
-<body>
 
-    <h1 id="titulo" onclick="cambiarColorTitulo()">Blog Matemático Interactivo</h1>
+/* CONCEPTOS */
 
-    <h2 class="subtitulo">Entradas del Blog</h2>
-    
-    <!-- Aquí JavaScript inyectará las entradas desde posts.js -->
+.conceptos-boton {
+    padding: 18px;
+    background: #111925;
+    border: 1px solid #293548;
+    color: #dce5f2;
+    cursor: pointer;
+}
+
+.interactivo {
+    background: #111925;
+    padding: 20px 40px;
+    color: #aab4c4;
+    line-height: 2;
+}
+
+.oculto {
+    display: none;
+}
+
+.resaltado {
+    color: #9fc2f4;
+    font-weight: bold;
+}
+
+/* PIE */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #05070c;
+    border-top: 1px solid #263143;
+    color: #78869a;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .header-text {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 45px 7%;
+    }
+
+    .albumes {
+        grid-template-columns: 1fr;
+    }
+
+    #lista-entradas {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<header>
+    <img src="img/LogoNSQK.jpeg" alt="Logo NSQK" class="logo">
+    <span class="header-text">Música · Arte · Matemáticas</span>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="etiqueta">Un espacio creativo</span>
+        <h1>ENTRE IDEAS<br>Y NÚMEROS.</h1>
+        <p>
+            Un lugar donde la música, el diseño y las matemáticas
+            conviven en un mismo espacio.
+        </p>
+    </div>
+</section>
+
+<section class="decoracion">
+    <h2>UNIVERSO NSQK</h2>
+</section>
+
+<section class="collage">
+    <h2 class="collage-titulo">REFERENCIAS VISUALES</h2>
+
+    <div class="albumes">
+        <div class="album-fondo">
+            <img src="img/Roy.png" alt="ROY">
+            <span>ROY</span>
+        </div>
+
+        <div class="album-fondo">
+            <img src="img/ATP.png" alt="ATP">
+            <span>ATP</span>
+        </div>
+
+        <div class="album-fondo">
+            <img src="img/Mosca.png" alt="MOSCA">
+            <span>MOSCA</span>
+        </div>
+    </div>
+</section>
+
+<section class="blog">
+    <h2 class="titulo-seccion">BLOG MATEMÁTICO</h2>
+    <p class="blog-intro">
+        Explora las entradas y descubre diferentes temas
+        relacionados con el álgebra y las matemáticas.
+    </p>
     <ul id="lista-entradas"></ul>
-<h2 class="subtitulo">Herramientas</h2>
+</section>
 
-<a class="herramienta" href="graficador.html">
-    <strong>Graficador de Matrices</strong>
-    <span>Convierte una matriz en imagen y aplícale operaciones matriciales.</span>
-</a>
-    <h2 class="subtitulo">Recursos y Conceptos Básicos</h2>
+<section class="herramientas">
+    <h2 class="titulo-seccion">HERRAMIENTAS</h2>
+    <a class="herramienta" href="graficador.html">
+        <strong>Graficador de Matrices</strong>
+        <span>
+            Convierte una matriz en imagen y aplícale
+            operaciones matriciales.
+        </span>
+    </a>
+</section>
 
-    <p onclick="alternarLista('conceptos')" style="cursor: pointer;">
-        Conceptos Rápidos (Haz clic para mostrar u ocultar)
+<section class="recursos">
+    <h2 class="titulo-seccion">RECURSOS Y CONCEPTOS BÁSICOS</h2>
+
+    <p class="conceptos-boton" onclick="alternarLista('conceptos')">
+        Conceptos rápidos — Haz clic para mostrar u ocultar
     </p>
 
     <ul id="conceptos" class="interactivo oculto">
-        <li onclick="resaltarElemento(this)">Álgebra: Manipulación de símbolos y ecuaciones.</li>
-        <li onclick="resaltarElemento(this)">Geometría: Estudio de las propiedades de figuras y espacios.</li>
-        <li onclick="resaltarElemento(this)">Cálculo: Análisis del cambio y del movimiento.</li>
-        <li onclick="resaltarElemento(this)">Estadística: Análisis y tratamiento de datos.</li>
+        <li onclick="resaltarElemento(this)">
+            Álgebra: Manipulación de símbolos y ecuaciones.
+        </li>
+        <li onclick="resaltarElemento(this)">
+            Geometría: Estudio de las propiedades de figuras y espacios.
+        </li>
+        <li onclick="resaltarElemento(this)">
+            Cálculo: Análisis del cambio y del movimiento.
+        </li>
+        <li onclick="resaltarElemento(this)">
+            Estadística: Análisis y tratamiento de datos.
+        </li>
     </ul>
+</section>
 
-    <!-- Archivo de configuración que contiene el arreglo de entradas -->
-    <script src="posts.js"></script>
+<script src="posts.js"></script>
 
-    <script>
-        // Cargar dinámicamente las entradas definidas en posts.js
-        const contenedorLista = document.getElementById('lista-entradas');
+<script>
+const contenedorLista = document.getElementById('lista-entradas');
 
-        if (typeof publicaciones !== 'undefined' && publicaciones.length > 0) {
-            publicaciones.forEach(post => {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <a href="entrada.html?id=${post.id}">${post.titulo}</a>
-                    <span class="fecha-post">${post.fecha}</span>
-                    <p class="resumen-post">${post.resumen}</p>
-                `;
-                contenedorLista.appendChild(li);
-            });
-        } else {
-            contenedorLista.innerHTML = '<li>No hay entradas publicadas aún.</li>';
-        }
+if (typeof publicaciones !== 'undefined' && publicaciones.length > 0) {
+    publicaciones.forEach(post => {
+        const li = document.createElement('li');
 
-        // Funciones de interacción rápida
-        function cambiarColorTitulo() {
-            var titulo = document.getElementById('titulo');
-            titulo.classList.toggle('cambio-color');
-        }
+        const enlace = document.createElement('a');
+        enlace.href = 'entrada.html?id=' + encodeURIComponent(post.id);
+        enlace.textContent = post.titulo;
 
-        function alternarLista(id) {
-            var lista = document.getElementById(id);
-            lista.classList.toggle('oculto');
-        }
+        const fecha = document.createElement('span');
+        fecha.className = 'fecha-post';
+        fecha.textContent = post.fecha;
 
-        function resaltarElemento(elemento) {
-            elemento.classList.toggle('resaltado');
-        }
-    </script>
-</body>
-</html>
+        const resumen = document.createElement('p');
+        resumen.className = 'resumen-post';
+        resumen.textContent = post.resumen;
+
+        li.appendChild(enlace);
+        li.appendChild(fecha);
+        li.appendChild(resumen);
+
+        contenedorLista.appendChild(li);
+    });
+} else {
+    contenedorLista.innerHTML = '<li>No hay entradas publicadas aún.</li>';
+}
+
+function alternarLista(id) {
+    document.getElementById(id).classList.toggle('oculto');
+}
+
+function resaltarElemento(elemento) {
+    elemento.classList.toggle('resaltado');
+}
+</script>
+
+<footer>
+    BLOG MATEMÁTICO · 2026
+</footer>
